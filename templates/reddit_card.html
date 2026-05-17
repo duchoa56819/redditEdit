@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Reddit Card</title>
+    <!-- Premium Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-color: #1a1a1b; /* Reddit dark mode base */
+            --card-bg: rgba(26, 26, 27, 0.95);
+            --border-color: rgba(255, 255, 255, 0.08);
+            --text-main: #f5f5f7;
+            --text-secondary: #818384;
+            --reddit-orange: #ff4500;
+            --reddit-blue: #7193ff;
+            --upvote-color: #ff4500;
+            --card-glow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: transparent;
+            font-family: 'Inter', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        /* The main card container */
+        .reddit-card {
+            width: 650px;
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: var(--card-glow);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            color: var(--text-main);
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Subtle glowing gradient on top border for premium feel */
+        .reddit-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--reddit-orange), #ff7300, #ff8c00);
+        }
+
+        /* Header containing avatar, subreddit, author, timestamp */
+        .card-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+
+        .avatar {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            margin-right: 12px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Outfit', sans-serif;
+            font-weight: 700;
+            font-size: 18px;
+            color: white;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+            text-transform: uppercase;
+        }
+
+        .header-meta {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .subreddit-name {
+            font-family: 'Outfit', sans-serif;
+            font-weight: 700;
+            font-size: 16px;
+            color: #ffffff;
+            margin-bottom: 2px;
+            display: flex;
+            align-items: center;
+        }
+
+        .author-meta {
+            font-size: 13px;
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+
+        .author-name {
+            color: #d7dadc;
+            font-weight: 600;
+        }
+
+        .bullet-separator {
+            margin: 0 6px;
+        }
+
+        /* Content Section */
+        .card-content {
+            margin-bottom: 20px;
+        }
+
+        .post-title {
+            font-family: 'Outfit', sans-serif;
+            font-weight: 800;
+            font-size: 24px;
+            line-height: 1.35;
+            color: #ffffff;
+            letter-spacing: -0.02em;
+            margin-bottom: 12px;
+            word-wrap: break-word;
+        }
+
+        .post-body {
+            font-size: 16px;
+            line-height: 1.6;
+            color: #e4e6eb;
+            word-wrap: break-word;
+            white-space: pre-wrap; /* Preserve line breaks */
+        }
+
+        /* Comment specific styles */
+        .reddit-card.comment-style::before {
+            background: linear-gradient(90deg, #00c6ff, #0072ff);
+        }
+
+        .comment-body {
+            font-size: 17px;
+            line-height: 1.6;
+            color: #e4e6eb;
+            word-wrap: break-word;
+            white-space: pre-wrap;
+        }
+
+        /* Footer / Actions Section */
+        .card-footer {
+            display: flex;
+            align-items: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            padding-top: 14px;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-secondary);
+        }
+
+        .vote-container {
+            display: flex;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.04);
+            border-radius: 20px;
+            padding: 6px 14px;
+            margin-right: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.02);
+        }
+
+        .vote-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            color: var(--text-secondary);
+        }
+
+        .vote-score {
+            margin: 0 10px;
+            font-family: 'Outfit', sans-serif;
+            font-weight: 700;
+            font-size: 14px;
+            color: #f5f5f7;
+        }
+
+        .comment-btn-container {
+            display: flex;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.04);
+            border-radius: 20px;
+            padding: 6px 14px;
+            border: 1px solid rgba(255, 255, 255, 0.02);
+        }
+
+        .footer-icon {
+            width: 16px;
+            height: 16px;
+            fill: var(--text-secondary);
+        }
+
+        .comment-text {
+            margin-left: 6px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Target element that Playwright will screenshot -->
+    <div id="card-container">
+        
+        {% if is_comment %}
+        <!-- COMMENT CARD -->
+        <div class="reddit-card comment-style">
+            <div class="card-header">
+                <div class="avatar" style="background: {{ avatar_bg }};">
+                    {{ author[2] if author|length > 2 else 'C' }}
+                </div>
+                <div class="header-meta">
+                    <div class="subreddit-name">
+                        <span class="author-name">{{ author }}</span>
+                    </div>
+                    <div class="author-meta">
+                        <span>Trả lời bài viết</span>
+                    </div>
+                </div>
+            </div>
+            <div class="card-content">
+                <div class="comment-body">{{ body }}</div>
+            </div>
+            <div class="card-footer">
+                <div class="vote-container">
+                    <div class="vote-btn">
+                        <!-- Upvote SVG -->
+                        <svg class="footer-icon" viewBox="0 0 24 24"><path d="M4 14h6v8h4v-8h6L12 4 4 14z"/></svg>
+                    </div>
+                    <span class="vote-score">{{ score }}</span>
+                    <div class="vote-btn">
+                        <!-- Downvote SVG -->
+                        <svg class="footer-icon" viewBox="0 0 24 24"><path d="M20 10h-6V2h-4v8H4l8 10 8-10z"/></svg>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        {% else %}
+        <!-- POST CARD -->
+        <div class="reddit-card">
+            <div class="card-header">
+                <div class="avatar" style="background: {{ avatar_bg }};">
+                    {{ subreddit[2] if subreddit|length > 2 else 'R' }}
+                </div>
+                <div class="header-meta">
+                    <div class="subreddit-name">{{ subreddit }}</div>
+                    <div class="author-meta">
+                        <span>Đăng bởi </span>
+                        <span class="author-name">{{ author }}</span>
+                        <span class="bullet-separator">•</span>
+                        <span>vừa xong</span>
+                    </div>
+                </div>
+            </div>
+            <div class="card-content">
+                <h1 class="post-title">{{ title }}</h1>
+                {% if body %}
+                <div class="post-body">{{ body }}</div>
+                {% endif %}
+            </div>
+            <div class="card-footer">
+                <div class="vote-container">
+                    <div class="vote-btn">
+                        <!-- Upvote SVG -->
+                        <svg class="footer-icon" viewBox="0 0 24 24" style="fill: var(--reddit-orange);"><path d="M4 14h6v8h4v-8h6L12 4 4 14z"/></svg>
+                    </div>
+                    <span class="vote-score" style="color: var(--reddit-orange);">{{ score }}</span>
+                    <div class="vote-btn">
+                        <!-- Downvote SVG -->
+                        <svg class="footer-icon" viewBox="0 0 24 24"><path d="M20 10h-6V2h-4v8H4l8 10 8-10z"/></svg>
+                    </div>
+                </div>
+                
+                <div class="comment-btn-container">
+                    <!-- Comment SVG -->
+                    <svg class="footer-icon" viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 14H6l-2 2V4h16v12z"/></svg>
+                    <span class="comment-text">Bình luận</span>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+        
+    </div>
+
+</body>
+</html>

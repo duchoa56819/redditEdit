@@ -1,0 +1,33 @@
+# Python virtual environment
+.venv/
+venv/
+env/
+
+# Generated output videos & temp files
+output/
+backgrounds/
+music/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+
+# Test scripts (not needed for users)
+test_pipeline.py
+test_render.py
+
+# Environment variables
+.env
+*.env
+
+# IDE
+.vscode/
+.idea/
+*.sublime-project
+
+# OS
+.DS_Store
+Thumbs.db

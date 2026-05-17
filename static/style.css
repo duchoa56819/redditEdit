@@ -1,0 +1,916 @@
+/* CSS variables representing a premium, high-end studio theme */
+:root {
+    --bg-dark: #07080a;
+    --panel-bg: rgba(20, 24, 33, 0.6);
+    --border-subtle: rgba(255, 255, 255, 0.06);
+    --text-primary: #f3f4f6;
+    --text-secondary: #9ca3af;
+    --primary-color: #00d2ff;
+    --secondary-color: #0072ff;
+    --accent-glow: linear-gradient(135deg, #00c6ff 0%, #0072ff 100%);
+    --reddit-orange: #ff4500;
+    --reddit-glow: linear-gradient(135deg, #ff4500 0%, #ff8c00 100%);
+    --green-success: #10b981;
+    --green-glow: linear-gradient(135deg, #10b981 0%, #059669 100%);
+    --card-radius: 20px;
+    --glow-shadow: 0 0 25px rgba(0, 210, 255, 0.35);
+}
+
+/* Base resets & typography */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--bg-dark);
+    font-family: 'Inter', sans-serif;
+    color: var(--text-primary);
+    overflow-x: hidden;
+    min-height: 100vh;
+}
+
+/* Background animated stars aesthetic */
+.stars-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    background: radial-gradient(circle at 50% 50%, #151b2a 0%, #07080a 100%);
+    background-size: cover;
+    opacity: 0.85;
+}
+
+/* Layout container */
+.app-container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 40px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+}
+
+/* Header style */
+.app-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--border-subtle);
+    padding-bottom: 24px;
+}
+
+.logo-container {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.reddit-icon-glow {
+    position: relative;
+    width: 48px;
+    height: 48px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.reddit-icon-glow::after {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: var(--reddit-orange);
+    border-radius: 50%;
+    filter: blur(12px);
+    opacity: 0.45;
+    z-index: 1;
+}
+
+.header-logo {
+    width: 100%;
+    height: 100%;
+    z-index: 2;
+}
+
+.brand-text h1 {
+    font-family: 'Outfit', sans-serif;
+    font-size: 26px;
+    font-weight: 900;
+    letter-spacing: -0.03em;
+    color: #ffffff;
+}
+
+.brand-text h1 span {
+    background: var(--accent-glow);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.brand-text p {
+    font-size: 13px;
+    color: var(--text-secondary);
+    font-weight: 500;
+}
+
+/* Main app grid */
+.app-main {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+}
+
+/* Gorgeous glass panel base style */
+.glass-panel {
+    background: var(--panel-bg);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--card-radius);
+    padding: 30px;
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.25);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Glow Border Decorative elements */
+.card-glow-border {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: var(--accent-glow);
+}
+
+.card-glow-border.blue-glow {
+    background: var(--accent-glow);
+}
+
+.card-glow-border.green-glow {
+    background: var(--green-glow);
+}
+
+/* Section titles */
+.section-title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.step-num {
+    background: var(--accent-glow);
+    color: #ffffff;
+    font-family: 'Outfit', sans-serif;
+    font-weight: 800;
+    font-size: 14px;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 4px 10px rgba(0, 114, 255, 0.4);
+}
+
+.section-title h2 {
+    font-family: 'Outfit', sans-serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: #ffffff;
+}
+
+.section-desc {
+    font-size: 14px;
+    color: var(--text-secondary);
+    margin-bottom: 24px;
+    line-height: 1.5;
+}
+
+/* Input search bar groups */
+.input-group {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.input-wrapper {
+    position: relative;
+    flex-grow: 1;
+}
+
+.input-icon {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 20px;
+    height: 20px;
+    fill: var(--text-secondary);
+}
+
+#reddit-url {
+    width: 100%;
+    background: rgba(10, 12, 17, 0.8);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 12px;
+    padding: 14px 14px 14px 44px;
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 15px;
+    transition: all 0.3s ease;
+}
+
+#reddit-url:focus {
+    border-color: var(--primary-color);
+    outline: none;
+    box-shadow: 0 0 10px rgba(0, 210, 255, 0.2);
+}
+
+/* Dropdown styling */
+.scrape-options {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 14px;
+    color: var(--text-secondary);
+}
+
+.scrape-options select, select.premium-select {
+    background: rgba(10, 12, 17, 0.8);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    padding: 6px 12px;
+    color: #ffffff;
+    font-family: inherit;
+    outline: none;
+    cursor: pointer;
+}
+
+/* BUTTON SYSTEM */
+.btn {
+    font-family: 'Outfit', sans-serif;
+    font-weight: 700;
+    font-size: 15px;
+    border: none;
+    border-radius: 12px;
+    padding: 14px 24px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: all 0.3s ease;
+}
+
+.btn-glow:hover {
+    transform: translateY(-2px);
+}
+
+.btn-primary {
+    background: var(--accent-glow);
+    color: #ffffff;
+    box-shadow: 0 6px 20px rgba(0, 114, 255, 0.3);
+}
+
+.btn-primary:hover {
+    box-shadow: 0 8px 25px rgba(0, 114, 255, 0.5);
+    background: linear-gradient(135deg, #00d2ff 0%, #0072ff 100%);
+}
+
+.btn-success {
+    background: var(--green-glow);
+    color: #ffffff;
+    box-shadow: 0 6px 20px rgba(16, 185, 129, 0.3);
+    text-decoration: none;
+}
+
+.btn-success:hover {
+    box-shadow: 0 8px 25px rgba(16, 185, 129, 0.5);
+}
+
+.btn-secondary {
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    color: var(--text-primary);
+}
+
+.btn-secondary:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.btn-giant {
+    padding: 18px 36px;
+    font-size: 18px;
+    border-radius: 16px;
+}
+
+.btn-icon {
+    width: 20px;
+    height: 20px;
+    fill: currentColor;
+}
+
+/* Spinner inside button */
+.button-loader {
+    width: 20px;
+    height: 20px;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    border-top-color: #ffffff;
+    animation: spin-loop 0.8s linear infinite;
+}
+
+@keyframes spin-loop {
+    to { transform: rotate(360deg); }
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* EDITOR SECTION (Step 2) */
+.editor-section {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+.section-divider {
+    height: 1px;
+    background: var(--border-subtle);
+    margin: 10px 0;
+}
+
+/* Editor card container */
+.editor-card {
+    background: rgba(18, 23, 34, 0.7);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--card-radius);
+    padding: 24px;
+    backdrop-filter: blur(12px);
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    position: relative;
+}
+
+.editor-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    padding-bottom: 14px;
+}
+
+.editor-meta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+}
+
+.subreddit-tag {
+    font-weight: 700;
+    color: #ffffff;
+}
+
+.author-tag {
+    color: var(--text-secondary);
+}
+
+.score-tag {
+    color: var(--reddit-orange);
+    font-weight: 600;
+}
+
+.bullet {
+    color: rgba(255, 255, 255, 0.2);
+}
+
+.card-badge {
+    background: rgba(0, 210, 255, 0.1);
+    border: 1px solid rgba(0, 210, 255, 0.2);
+    color: var(--primary-color);
+    font-family: 'Outfit', sans-serif;
+    font-size: 10px;
+    font-weight: 800;
+    padding: 4px 8px;
+    border-radius: 6px;
+    letter-spacing: 0.05em;
+}
+
+.card-badge.orange-badge {
+    background: rgba(255, 69, 0, 0.1);
+    border: 1px solid rgba(255, 69, 0, 0.2);
+    color: var(--reddit-orange);
+}
+
+/* Form Groups and Textareas */
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.form-group label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-secondary);
+}
+
+.premium-textarea {
+    width: 100%;
+    background: rgba(10, 12, 17, 0.85);
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    border-radius: 12px;
+    padding: 14px;
+    color: var(--text-primary);
+    font-family: inherit;
+    font-size: 15px;
+    line-height: 1.5;
+    resize: vertical;
+    transition: all 0.3s ease;
+}
+
+.premium-textarea:focus {
+    border-color: var(--primary-color);
+    outline: none;
+    box-shadow: 0 0 10px rgba(0, 210, 255, 0.15);
+}
+
+.comments-editor-title {
+    margin-top: 15px;
+    font-family: 'Outfit', sans-serif;
+    font-size: 18px;
+    color: #ffffff;
+}
+
+/* STEP 3: Studio configuration panels */
+.studio-options-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 24px;
+}
+
+.studio-card {
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.studio-card h3 {
+    font-family: 'Outfit', sans-serif;
+    font-size: 18px;
+    color: #ffffff;
+    margin-bottom: 2px;
+}
+
+.studio-card p {
+    font-size: 12px;
+    color: var(--text-secondary);
+    margin-bottom: 8px;
+    line-height: 1.4;
+}
+
+.premium-select {
+    width: 100%;
+    background: rgba(10, 12, 17, 0.9);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 12px;
+    padding: 14px;
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 14px;
+    cursor: pointer;
+    outline: none;
+}
+
+/* Graphical Ratio Selection Cards */
+.ratio-toggle-container {
+    display: flex;
+    gap: 16px;
+    flex-grow: 1;
+}
+
+.ratio-option {
+    flex: 1;
+    cursor: pointer;
+}
+
+.ratio-option input {
+    display: none; /* Hide default radio */
+}
+
+.ratio-box {
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: rgba(10, 12, 17, 0.6);
+    border-radius: 14px;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    height: 110px;
+    text-align: center;
+    transition: all 0.3s ease;
+}
+
+.ratio-box span {
+    font-family: 'Outfit', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-secondary);
+}
+
+.ratio-box small {
+    font-size: 10px;
+    font-weight: 400;
+    color: var(--text-secondary);
+}
+
+/* Miniature layout boxes */
+.ratio-screen {
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 4px;
+    transition: all 0.3s ease;
+}
+
+.ratio-box.vertical .ratio-screen {
+    width: 20px;
+    height: 32px;
+}
+
+.ratio-box.horizontal .ratio-screen {
+    width: 32px;
+    height: 20px;
+}
+
+/* Radio button Checked effects */
+.ratio-option input:checked + .ratio-box {
+    border-color: var(--primary-color);
+    background: rgba(0, 210, 255, 0.05);
+    box-shadow: 0 0 15px rgba(0, 210, 255, 0.15);
+}
+
+.ratio-option input:checked + .ratio-box span {
+    color: #ffffff;
+}
+
+.ratio-option input:checked + .ratio-box .ratio-screen {
+    background: var(--primary-color);
+    border-color: var(--primary-color);
+    box-shadow: 0 0 8px var(--primary-color);
+}
+
+/* Toggle Switch Control */
+.switch-container {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.switch-container input {
+    display: none;
+}
+
+.slider {
+    position: relative;
+    width: 44px;
+    height: 24px;
+    background-color: rgba(255, 255, 255, 0.1);
+    border-radius: 34px;
+    transition: .4s;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.slider:before {
+    position: absolute;
+    content: "";
+    height: 16px;
+    width: 16px;
+    left: 3px;
+    bottom: 3px;
+    background-color: white;
+    border-radius: 50%;
+    transition: .4s;
+}
+
+.switch-container input:checked + .slider {
+    background: var(--accent-glow);
+}
+
+.switch-container input:checked + .slider:before {
+    transform: translateX(20px);
+}
+
+.switch-label {
+    color: #ffffff;
+    font-weight: 600;
+}
+
+/* Premium range slider inputs */
+.slider-group {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 14px;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    padding-top: 14px;
+}
+
+.slider-header {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-secondary);
+}
+
+#volume-value {
+    color: var(--primary-color);
+    font-weight: 700;
+}
+
+.premium-slider {
+    -webkit-appearance: none;
+    width: 100%;
+    height: 6px;
+    border-radius: 5px;
+    background: rgba(255, 255, 255, 0.1);
+    outline: none;
+}
+
+.premium-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: var(--primary-color);
+    cursor: pointer;
+    box-shadow: 0 0 8px var(--primary-color);
+}
+
+.slider-hint {
+    font-size: 10px;
+    color: var(--text-secondary);
+    line-height: 1.3;
+}
+
+.compile-action-container {
+    display: flex;
+    justify-content: center;
+    margin-top: 20px;
+}
+
+/* LIVE PROGRESS MODAL SCREEN */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(5, 7, 10, 0.85);
+    backdrop-filter: blur(12px);
+    z-index: 1000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-card {
+    width: 480px;
+    padding: 40px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+}
+
+.spinner-container {
+    position: relative;
+    width: 80px;
+    height: 80px;
+    margin-bottom: 10px;
+}
+
+/* Futuristic double rotating spinning loader */
+.laser-spinner {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border: 3px solid transparent;
+    border-top-color: var(--primary-color);
+    border-bottom-color: var(--secondary-color);
+    border-radius: 50%;
+    animation: rotate-double 1.2s cubic-bezier(0.5, 0, 0.5, 1) infinite;
+}
+
+.inner-pulsate {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    width: 40px;
+    height: 40px;
+    background: var(--accent-glow);
+    border-radius: 50%;
+    filter: blur(6px);
+    animation: pulsate-glow 1.5s ease-in-out infinite alternate;
+}
+
+@keyframes rotate-double {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+@keyframes pulsate-glow {
+    0% { transform: scale(0.8); opacity: 0.4; }
+    100% { transform: scale(1.1); opacity: 0.9; }
+}
+
+#progress-status-title {
+    font-family: 'Outfit', sans-serif;
+    font-size: 20px;
+    color: #ffffff;
+}
+
+#progress-status-desc {
+    font-size: 13px;
+    color: var(--text-secondary);
+    line-height: 1.5;
+}
+
+.progress-bar-container {
+    width: 100%;
+    height: 6px;
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 3px;
+    overflow: hidden;
+    margin-top: 10px;
+}
+
+.progress-bar-pulse {
+    width: 60%;
+    height: 100%;
+    background: var(--accent-glow);
+    border-radius: 3px;
+    box-shadow: 0 0 8px var(--primary-color);
+    animation: loading-bar-slide 1.8s infinite ease-in-out;
+}
+
+@keyframes loading-bar-slide {
+    0% { transform: translateX(-100%); }
+    100% { transform: translateX(200%); }
+}
+
+/* RESULTS LAYOUT (Step 5) */
+.result-layout {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px;
+    margin-top: 20px;
+}
+
+.video-preview-wrapper {
+    flex: 1;
+    min-width: 320px;
+    max-width: 420px;
+    margin: 0 auto;
+    padding: 16px;
+    background: rgba(10, 12, 17, 0.8);
+    border-radius: 24px;
+}
+
+/* Dynamically handles standard vs vertical aspect ratio wrappers */
+.video-container-aspect {
+    width: 100%;
+    position: relative;
+    border-radius: 14px;
+    overflow: hidden;
+    background: #000000;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.5);
+    /* For 9:16 vertical defaults */
+    aspect-ratio: 9 / 16;
+}
+
+.video-container-aspect.horizontal-mode {
+    aspect-ratio: 16 / 9;
+}
+
+.video-container-aspect video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.result-info {
+    flex: 1.5;
+    min-width: 340px;
+    padding: 36px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.result-info h3 {
+    font-family: 'Outfit', sans-serif;
+    font-size: 26px;
+    color: #ffffff;
+}
+
+.result-info p {
+    font-size: 15px;
+    color: var(--text-secondary);
+    line-height: 1.6;
+}
+
+.meta-details {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    padding: 18px 0;
+}
+
+.meta-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 14px;
+}
+
+.meta-lbl {
+    color: var(--text-secondary);
+    font-weight: 500;
+}
+
+.meta-val {
+    color: #ffffff;
+    font-weight: 700;
+}
+
+.result-actions {
+    display: flex;
+    gap: 14px;
+    margin-top: 10px;
+}
+
+.result-actions a.btn {
+    flex: 2;
+}
+
+.result-actions button.btn {
+    flex: 1.2;
+}
+
+.title-icon {
+    width: 32px;
+    height: 32px;
+}
+
+.title-icon.green {
+    fill: var(--green-success);
+    filter: drop-shadow(0 0 5px var(--green-success));
+}
+
+/* Footer Copyright styles */
+.app-footer {
+    text-align: center;
+    border-top: 1px solid var(--border-subtle);
+    padding-top: 24px;
+    font-size: 12px;
+    color: var(--text-secondary);
+    margin-top: 40px;
+}
+
+/* Custom Scrollbars */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: rgba(10, 12, 17, 0.5);
+}
+
+::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.2);
+}

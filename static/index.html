@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reddit Video Generator - Tiếng Việt</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <!-- Main Style -->
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+    <div class="stars-bg"></div>
+
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="logo-container">
+                <div class="reddit-icon-glow">
+                    <!-- Reddit Custom Logo -->
+                    <svg viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg" class="header-logo"><g><circle fill="#FF4500" cx="10" cy="10" r="10"></circle><path fill="#FFF" d="M16.67 9.02a1.56 1.56 0 0 0-2.52-1.19c-1.17-.79-2.77-1.3-4.52-1.36l.96-3.03 2.63.56c.03.4.37.72.78.72a.81.81 0 1 0-.81-.8c0 .03 0 .05.01.08l-2.85-.6c-.1-.02-.2.03-.23.12l-1.04 3.3c-1.8.04-3.44.56-4.63 1.37a1.56 1.56 0 0 0-2.52 1.19c0 .6.34 1.12.85 1.38-.03.16-.04.32-.04.49 0 2.52 3.1 4.58 6.93 4.58s6.93-2.06 6.93-4.58c0-.17-.01-.33-.04-.49.5-.26.85-.78.85-1.38zM6.86 11.23a.9.9 0 1 1 1.8 0 .9.9 0 0 1-1.8 0zm6.75 2.19c-1 .99-2.88.99-3.87 0a.26.26 0 1 1 .37-.37c.78.78 2.35.78 3.13 0a.26.26 0 1 1 .37.37zm-.26-1.3a.9.9 0 1 1 0-1.8.9.9 0 0 1 0 1.8z"></path></g></svg>
+                </div>
+                <div class="brand-text">
+                    <h1>REDDIT <span>STUDIO</span></h1>
+                    <p>Tạo video Shorts lồng tiếng Việt chuyên nghiệp tự động</p>
+                </div>
+            </div>
+        </header>
+
+        <main class="app-main">
+            <!-- STEP 1: Scraping Input -->
+            <section class="card glass-panel scrape-section">
+                <div class="card-glow-border"></div>
+                <div class="section-title">
+                    <span class="step-num">1</span>
+                    <h2>Nhập liên kết bài viết Reddit</h2>
+                </div>
+                <p class="section-desc">Dán link Reddit từ r/AskReddit, r/Confession, r/ShortStories hoặc bất cứ subreddit nào.</p>
+                
+                <div class="input-group">
+                    <div class="input-wrapper">
+                        <svg class="input-icon" viewBox="0 0 24 24"><path d="M3.9 12c0-1.71 1.39-3.1 3.1-3.1h4V7H7c-2.76 0-5 2.24-5 5s2.24 5 5 5h4v-1.9H7c-1.71 0-3.1-1.39-3.1-3.1zM8 13h8v-2H8v2zm9-6h-4v1.9h4c1.71 0 3.1 1.39 3.1 3.1s-1.39 3.1-3.1 3.1h-4V17h4c2.76 0 5-2.24 5-5s-2.24-5-5-5z"/></svg>
+                        <input type="text" id="reddit-url" placeholder="https://www.reddit.com/r/AskReddit/comments/..." value="https://www.reddit.com/r/AskReddit/comments/18w9lsl/what_are_some_unwritten_rules_of_society/">
+                    </div>
+                    <button id="scrape-btn" class="btn btn-glow">
+                        <span class="btn-text">Quét Dữ Liệu</span>
+                        <div class="loader-spinner button-loader hidden"></div>
+                    </button>
+                </div>
+                
+                <div class="scrape-options">
+                    <label for="max-comments">Số lượng bình luận hàng đầu muốn lấy:</label>
+                    <select id="max-comments">
+                        <option value="1">1 bình luận</option>
+                        <option value="2">2 bình luận</option>
+                        <option value="3" selected>3 bình luận</option>
+                        <option value="4">4 bình luận</option>
+                        <option value="5">5 bình luận</option>
+                    </select>
+                </div>
+            </section>
+
+            <!-- STEP 2: Content Editor (Initially Hidden) -->
+            <section id="editor-section" class="editor-section hidden">
+                <div class="section-divider"></div>
+                
+                <div class="section-title">
+                    <span class="step-num">2</span>
+                    <h2>Duyệt và Chỉnh sửa Bản dịch Tiếng Việt</h2>
+                </div>
+                <p class="section-desc">Hệ thống đã tự dịch bài viết sang Tiếng Việt. Bạn có thể kiểm tra và sửa lại câu từ cho tự nhiên nhất trước khi làm video.</p>
+
+                <!-- Post Title & Content Card -->
+                <div class="editor-card glass-panel post-editor">
+                    <div class="card-glow-border blue-glow"></div>
+                    <div class="editor-card-header">
+                        <div class="editor-meta">
+                            <span id="editor-subreddit" class="subreddit-tag">r/AskReddit</span>
+                            <span class="bullet">•</span>
+                            <span id="editor-author" class="author-tag">u/Author</span>
+                            <span class="bullet">•</span>
+                            <span id="editor-score" class="score-tag">12.5k votes</span>
+                        </div>
+                        <div class="card-badge">BÀI VIẾT GỐC</div>
+                    </div>
+                    <div class="editor-card-body">
+                        <div class="form-group">
+                            <label for="edit-post-title">Tiêu đề bài viết:</label>
+                            <textarea id="edit-post-title" rows="2" class="premium-textarea"></textarea>
+                        </div>
+                        <div class="form-group" id="post-body-group">
+                            <label for="edit-post-body">Nội dung chi tiết (nếu có):</label>
+                            <textarea id="edit-post-body" rows="4" class="premium-textarea"></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Comments List Container -->
+                <div class="comments-editor-title">
+                    <h3>Các bình luận sẽ xuất hiện trong video:</h3>
+                </div>
+                <div id="comments-container">
+                    <!-- Dynamic comments will be injected here -->
+                </div>
+
+                <!-- STEP 3: Setup & Compile Options -->
+                <div class="section-divider"></div>
+                <div class="section-title">
+                    <span class="step-num">3</span>
+                    <h2>Cấu hình Studio & Biên Tập Video</h2>
+                </div>
+                
+                <div class="studio-options-grid">
+                    <!-- Voice Select -->
+                    <div class="glass-panel studio-card">
+                        <div class="card-glow-border"></div>
+                        <h3>Lồng Tiếng</h3>
+                        <p>Chọn giọng đọc trí tuệ nhân tạo mượt mà của Microsoft Neural.</p>
+                        <div class="select-wrapper">
+                            <select id="voice-select" class="premium-select">
+                                <option value="vi-VN-HoaiMyNeural" selected>Giọng Nữ (Hoài My - Trầm ấm, tự nhiên)</option>
+                                <option value="vi-VN-NamMinhNeural">Giọng Nam (Nam Minh - Rõ ràng, chuyên nghiệp)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Aspect Ratio Select -->
+                    <div class="glass-panel studio-card">
+                        <div class="card-glow-border"></div>
+                        <h3>Khung Hình Video</h3>
+                        <p>Chọn định dạng hiển thị cho nền video Minecraft.</p>
+                        <div class="ratio-toggle-container">
+                            <label class="ratio-option">
+                                <input type="radio" name="aspect-ratio" value="9:16" checked>
+                                <div class="ratio-box vertical">
+                                    <div class="ratio-screen"></div>
+                                    <span>Vertical (9:16)<br><small>Shorts, TikTok, Reels</small></span>
+                                </div>
+                            </label>
+                            <label class="ratio-option">
+                                <input type="radio" name="aspect-ratio" value="16:9">
+                                <div class="ratio-box horizontal">
+                                    <div class="ratio-screen"></div>
+                                    <span>Horizontal (16:9)<br><small>YouTube truyền thống</small></span>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Music & Ambient Sound -->
+                    <div class="glass-panel studio-card">
+                        <div class="card-glow-border"></div>
+                        <h3>Âm Thanh Nền</h3>
+                        <p>Thêm nhạc không bản quyền để tăng độ giữ chân người xem.</p>
+                        <div class="music-toggle-group">
+                            <label class="switch-container">
+                                <input type="checkbox" id="music-enable" checked>
+                                <span class="slider round"></span>
+                                <span class="switch-label">Kèm nhạc nền Lofi thư giãn</span>
+                            </label>
+                        </div>
+                        <div class="slider-group" id="volume-slider-group">
+                            <div class="slider-header">
+                                <label for="music-volume">Âm lượng nhạc nền:</label>
+                                <span id="volume-value">5%</span>
+                            </div>
+                            <input type="range" id="music-volume" min="1" max="20" value="5" class="premium-slider">
+                            <small class="slider-hint">Khuyên dùng 4-6% để không đè lên giọng đọc lồng tiếng.</small>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Run Compilation -->
+                <div class="compile-action-container">
+                    <button id="generate-btn" class="btn btn-primary btn-giant btn-glow">
+                        <svg class="btn-icon" viewBox="0 0 24 24"><path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/></svg>
+                        <span>Bắt đầu dựng và xuất Video</span>
+                    </button>
+                </div>
+            </section>
+
+            <!-- STEP 4: Live Rendering Progress Overlay -->
+            <div id="progress-modal" class="modal-overlay hidden">
+                <div class="modal-card glass-panel">
+                    <div class="card-glow-border blue-glow"></div>
+                    <div class="spinner-container">
+                        <div class="laser-spinner"></div>
+                        <div class="inner-pulsate"></div>
+                    </div>
+                    <h3 id="progress-status-title">Đang dựng video của bạn...</h3>
+                    <p id="progress-status-desc">Vui lòng không đóng cửa sổ này, quá trình render có thể mất 30-60 giây.</p>
+                    
+                    <div class="progress-bar-container">
+                        <div class="progress-bar-pulse"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- STEP 5: Final Result (Initially Hidden) -->
+            <section id="result-section" class="result-section hidden">
+                <div class="section-divider"></div>
+                <div class="section-title">
+                    <svg class="title-icon green" viewBox="0 0 24 24"><path d="M9 16.2L4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4L9 16.2z"/></svg>
+                    <h2>Video của bạn đã sẵn sàng!</h2>
+                </div>
+                
+                <div class="result-layout">
+                    <!-- Video player wrapper -->
+                    <div class="video-preview-wrapper glass-panel">
+                        <div class="card-glow-border green-glow"></div>
+                        <div class="video-container-aspect" id="preview-container-aspect">
+                            <video id="final-video-player" controls>
+                                <source src="" type="video/mp4">
+                                Trình duyệt của bạn không hỗ trợ phát video.
+                            </video>
+                        </div>
+                    </div>
+
+                    <!-- Details and Download controls -->
+                    <div class="result-info glass-panel">
+                        <div class="card-glow-border"></div>
+                        <h3>Chúc mừng!</h3>
+                        <p>Video Minecraft Short lồng tiếng Việt đã được biên tập, ghép hình ảnh thẻ Reddit, lồng giọng đọc và trộn nhạc nền Lofi tự động thành công.</p>
+                        
+                        <div class="meta-details">
+                            <div class="meta-row">
+                                <span class="meta-lbl">Độ phân giải:</span>
+                                <span class="meta-val" id="res-resolution">1080p (Full HD)</span>
+                            </div>
+                            <div class="meta-row">
+                                <span class="meta-lbl">Tốc độ khung hình:</span>
+                                <span class="meta-val">24 FPS</span>
+                            </div>
+                        </div>
+
+                        <div class="result-actions">
+                            <a href="" id="download-link" download class="btn btn-success btn-glow" target="_blank">
+                                <svg class="btn-icon" viewBox="0 0 24 24"><path d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96zM17 13l-5 5-5-5h3V9h4v4h3z"/></svg>
+                                <span>Tải Video về Máy</span>
+                            </a>
+                            <button id="restart-btn" class="btn btn-secondary">
+                                <svg class="btn-icon" viewBox="0 0 24 24"><path d="M17.65 6.35C16.2 4.9 14.21 4 12 4c-4.42 0-7.99 3.58-7.99 8s3.57 8 7.99 8c3.73 0 6.84-2.55 7.73-6h-2.08c-.82 2.33-3.04 4-5.65 4-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/></svg>
+                                <span>Tạo Video Mới</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+        
+        <footer class="app-footer">
+            <p>© 2026 Reddit Studio. Developed with ❤️ and Advanced AI Automation. Minecraft and Reddit logos are trademarks of their respective owners.</p>
+        </footer>
+    </div>
+
+    <!-- Main JavaScript Logic -->
+    <script src="/static/app.js"></script>
+</body>
+</html>
