@@ -125,14 +125,9 @@ def generate_reddit_video(
     # ── 2. Generate TTS for every card ───────────────────────────────────────
     _cb("Đang tạo lồng tiếng Việt (Microsoft Edge TTS)...")
     total_duration = 0.0
-    MAX_TTS_CHARS = 500   # keep each card's narration under ~30-40s
+    # NOTE: text truncation is now done upstream in server.py _truncate()
+    # so item["text"] already matches exactly what's shown on the card screenshot.
     for idx, item in enumerate(screenshot_results):
-        # Truncate long texts for watchable Shorts pacing
-        raw_text = item["text"]
-        if len(raw_text) > MAX_TTS_CHARS:
-            raw_text = raw_text[:MAX_TTS_CHARS].rsplit(" ", 1)[0] + "..."
-            print(f"  [TTS] Text truncated to {len(raw_text)} chars")
-        item["text"] = raw_text   # update in place so card also uses trimmed text
         audio_name = f"tts_{item['type']}_{item.get('index', idx)}.mp3"
         audio_path = os.path.join(temp_dir, audio_name)
         generate_tts(item["text"], audio_path, voice)
@@ -153,13 +148,34 @@ def generate_reddit_video(
     card_overlays = []
     tts_clips = []
     t = 0.0
+
+    # Video frame dimensions (after crop)
+    vid_w, vid_h = bg_clip.size
+    # Card should fill 92% of video width (4% padding each side)
+    card_target_w = int(vid_w * 0.92)
+    # Place card in upper-center: 5% from top so background shows below
+    card_y_pos = int(vid_h * 0.05)
+
     for item in screenshot_results:
         dur = item["duration"]
 
-        # ImageClip — MoviePy v2 uses with_* methods
-        img = (ImageClip(item["image_path"])
+        # Load card image and resize to fit video width
+        raw_card = ImageClip(item["image_path"])
+        orig_w, orig_h = raw_card.size
+        if orig_w > card_target_w:
+            scale = card_target_w / orig_w
+            new_w = card_target_w
+            new_h = int(orig_h * scale)
+            try:
+                raw_card = raw_card.resized((new_w, new_h))
+            except Exception:
+                raw_card = raw_card.resize((new_w, new_h))  # v1 fallback
+
+        # Position: horizontally centered, vertically offset from top
+        card_x = (vid_w - raw_card.size[0]) // 2
+        img = (raw_card
                .with_duration(dur)
-               .with_position("center")
+               .with_position((card_x, card_y_pos))
                .with_start(t))
         card_overlays.append(img)
 

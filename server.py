@@ -57,46 +57,56 @@ def update_progress(status: str, message: str, video_name: str = "", error: str 
         PROGRESS_STATE["video_name"] = video_name
         PROGRESS_STATE["error"] = error
 
+def _truncate(text: str, max_chars: int) -> str:
+    """Trim text at a word boundary so card display and TTS are always in sync."""
+    if not text or len(text) <= max_chars:
+        return text
+    return text[:max_chars].rsplit(" ", 1)[0].rstrip(".,;:") + "..."
+
 def background_video_generation_task(data: GenerateRequest):
     """Heavy lift background thread function that compiles screenshots and composites video."""
     try:
         update_progress("processing", "Đang phân tích nội dung bài viết...")
-        
+
+        # --- Truncate texts BEFORE rendering so card screenshot == TTS text ---
+        # ~300 chars ≈ 20-25s reading time per card (good Shorts pacing)
+        vi_title   = _truncate(data.vietnamese.title,   300)
+        vi_selftext = _truncate(data.vietnamese.selftext or "", 300)
+
         # Prepare structured dict for renderer
         reddit_payload = {
             "subreddit": data.subreddit,
             "author": data.author,
             "score": data.score,
-            "original": {
-                "title": "",  # Not needed since we have pre-translated vi text
-                "selftext": ""
-            },
+            "original": {"title": "", "selftext": ""},
             "vietnamese": {
-                "title": data.vietnamese.title,
-                "selftext": data.vietnamese.selftext
+                "title": vi_title,
+                "selftext": vi_selftext,
             },
             "comments": []
         }
-        
+
         for c in data.comments:
             reddit_payload["comments"].append({
                 "author": c.author,
                 "score": c.score,
-                "vietnamese_body": c.vietnamese_body,
-                "original_body": c.original_body
+                "vietnamese_body": _truncate(c.vietnamese_body, 400),
+                "original_body":   c.original_body,
             })
-            
-        # 1. Generate screenshots
+
+        # 1. Generate screenshots (uses the already-truncated text)
+        # Card viewport width: 520 for 9:16 vertical Shorts, 800 for 16:9 horizontal
+        card_width = 520 if data.aspect_ratio == "9:16" else 800
         update_progress("processing", "Đang khởi tạo trình duyệt Playwright và chụp ảnh các thẻ Reddit...")
         renderer = RedditCardRenderer()
-        screenshot_results = renderer.generate_screenshots(reddit_payload)
-        
+        screenshot_results = renderer.generate_screenshots(reddit_payload, card_width=card_width)
+
         # 2. Compile video
         video_name = f"reddit_shorts_{os.urandom(4).hex()}.mp4"
-        
+
         def local_progress_callback(msg):
             update_progress("processing", msg)
-            
+
         generate_reddit_video(
             screenshot_results=screenshot_results,
             output_filename=video_name,
@@ -106,10 +116,10 @@ def background_video_generation_task(data: GenerateRequest):
             music_volume=data.music_volume,
             progress_callback=local_progress_callback
         )
-        
+
         # Complete
         update_progress("completed", "Video đã được tạo thành công!", video_name=video_url_for_name(video_name))
-        
+
     except Exception as e:
         print(f"Background rendering task failed: {e}")
         update_progress("failed", "Có lỗi xảy ra trong quá trình xử lý.", error=str(e))

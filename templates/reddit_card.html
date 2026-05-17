@@ -39,17 +39,20 @@
 
         /* The main card container */
         .reddit-card {
-            width: 650px;
+            width: 100%;
+            max-width: 680px;
             background: var(--card-bg);
             border: 1px solid var(--border-color);
             border-radius: 16px;
-            padding: 24px;
+            padding: 20px 22px;
             box-shadow: var(--card-glow);
             backdrop-filter: blur(10px);
             -webkit-backdrop-filter: blur(10px);
             color: var(--text-main);
             position: relative;
             overflow: hidden;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
         }
 
         /* Subtle glowing gradient on top border for premium feel */
@@ -124,20 +127,22 @@
         .post-title {
             font-family: 'Outfit', sans-serif;
             font-weight: 800;
-            font-size: 24px;
+            font-size: clamp(16px, 4vw, 24px);
             line-height: 1.35;
             color: #ffffff;
             letter-spacing: -0.02em;
             margin-bottom: 12px;
             word-wrap: break-word;
+            overflow-wrap: break-word;
         }
 
         .post-body {
-            font-size: 16px;
+            font-size: clamp(13px, 2.5vw, 16px);
             line-height: 1.6;
             color: #e4e6eb;
             word-wrap: break-word;
-            white-space: pre-wrap; /* Preserve line breaks */
+            overflow-wrap: break-word;
+            white-space: pre-wrap;
         }
 
         /* Comment specific styles */
@@ -146,10 +151,11 @@
         }
 
         .comment-body {
-            font-size: 17px;
+            font-size: clamp(13px, 2.5vw, 17px);
             line-height: 1.6;
             color: #e4e6eb;
             word-wrap: break-word;
+            overflow-wrap: break-word;
             white-space: pre-wrap;
         }
 

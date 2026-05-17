@@ -58,10 +58,14 @@ class RedditCardRenderer:
             }
         return self.template.render(**context)
 
-    def generate_screenshots(self, reddit_data: dict, output_dir: str = "output/temp") -> list:
+    def generate_screenshots(self, reddit_data: dict, output_dir: str = "output/temp",
+                              card_width: int = 520) -> list:
         """
         Takes a fully populated scraped Reddit data dictionary and generates
         individual PNG screenshots of the Post card and selected Comment cards.
+        card_width: viewport width in CSS pixels. Use 520 for 9:16 vertical,
+                    800 for 16:9 horizontal. The card HTML uses width:100% so
+                    it will fill the viewport naturally.
         Returns a list of dictionaries with image file paths.
         """
         os.makedirs(output_dir, exist_ok=True)
@@ -72,7 +76,7 @@ class RedditCardRenderer:
             # Launch headless Chromium
             browser = p.chromium.launch(headless=True)
             context = browser.new_context(
-                viewport={"width": 1000, "height": 1000},
+                viewport={"width": card_width, "height": 2400},
                 device_scale_factor=2  # High-DPI for sharp, premium elements
             )
             page = context.new_page()
